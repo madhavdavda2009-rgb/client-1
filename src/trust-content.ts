@@ -1,6 +1,7 @@
 // Trust and topical content: why buyers choose Toyon, and where foil balloons are used.
 // Only approved company facts are stated here (see site-content.ts). Ask the company before adding claims such as
-// certifications, minimum order quantities, sizes, prices or delivery times.
+// certifications, sizes, prices or delivery times. The 500-piece minimum order is confirmed; whether it can be split
+// across designs is not, so never say it can.
 
 export const usesPath = '/foil-balloon-uses';
 
@@ -10,7 +11,7 @@ export const qualityPoints = [
   { title: 'Distinctive designs', text: 'Lots of designs across themed collections, from festive favourites to animals, characters and vehicles.' },
   { title: 'Direct from the manufacturer', text: 'Everything is made at our unit in Odhav, Ahmedabad, so you talk directly to the people who make your order.' },
   { title: 'Clean, careful handling', text: 'We keep things clean and choose non-harmful materials, from production right through to packing.' },
-  { title: 'Built for bulk orders', text: 'Pick your designs and rough quantities online. Our team will call or message you to confirm the details, packaging and pricing.' },
+  { title: 'Built for bulk orders', text: 'The minimum order is 500 pieces. Pick your designs and rough quantities online, and our team will call or message you to confirm the details, packaging and pricing.' },
 ];
 
 // Where foil balloons are used. `collections` are category ids; links to collections that do not exist are skipped.
@@ -32,6 +33,8 @@ export const useCases: UseCase[] = [
 // Short buying questions shown on product pages (no claims beyond the approved facts).
 export const productFaq = [
   { q: 'Can I order this design in bulk?', a: 'Yes. Toyon makes foil balloons for wholesale and bulk orders. Send an enquiry with the designs and rough quantities, and our team will call or message you to confirm the details.' },
+  { q: 'What is the minimum order?', a: 'The minimum order is 500 pieces. Tell us which designs you want and roughly how many, and we will quote on call or WhatsApp.' },
+  { q: 'Do you deliver outside Ahmedabad?', a: 'Yes. We make every balloon at our factory in Odhav, Ahmedabad, and we deliver across India. Tell us your city when you enquire and we will talk through delivery with your quote.' },
   { q: 'Who do you supply?', a: 'We supply wholesalers, party and gift shops, decorators, event planners and businesses running promotions. Let us know how you plan to use the balloons and we can suggest the right designs.' },
   { q: 'What are these balloons made of?', a: 'They are made from good-quality plastic film, which our production team prints and seals. If you need material details for a specific use, just ask us.' },
 ];
@@ -45,7 +48,7 @@ export const balloonFaq = [
   { q: 'How long do foil balloons stay inflated?', a: 'A helium-filled foil balloon usually stays up for several days, often longer than a latex balloon. How long exactly depends on its size, how it was filled, the temperature and how it is handled. Air-filled foil balloons usually keep their shape longer than helium-filled ones.' },
   { q: 'Can foil balloons be reused?', a: 'Often, yes. You can carefully let the air out of many foil balloons, store them flat and fill them again, as long as the film and valve are not damaged.' },
   { q: 'Are foil balloons safe for children?', a: 'Foil balloons are fine at children’s parties as long as an adult keeps an eye on things. Keep uninflated or burst balloons away from young children. Never let foil balloons go outdoors, because the metallic film conducts electricity and can cause problems near power lines.' },
-  { q: 'Where can I buy foil balloons in bulk in India?', a: 'Toyon Industry Private Limited is a foil balloon manufacturer in Odhav, Ahmedabad, Gujarat, that supplies wholesale and bulk orders. Pick designs from the Toyon catalogue and send a bulk enquiry, and the team will call or message you to confirm quantities, packaging and pricing.' },
+  { q: 'Where can I buy foil balloons in bulk in India?', a: 'Toyon Industry Private Limited is a foil balloon manufacturer in Odhav, Ahmedabad, Gujarat, that supplies wholesale and bulk orders across India. The minimum order is 500 pieces. Pick designs from the Toyon catalogue and send a bulk enquiry, and the team will call or message you to confirm quantities, packaging and pricing.' },
   { q: 'Which foil balloon designs suit birthdays and theme parties?', a: 'Go with shapes that match the theme. Dinosaurs, vehicles, animal faces and cartoon characters suit kids’ birthdays, ducks and soft animal faces suit baby showers, and Christmas or Halloween designs suit festive events. Using several designs from one collection keeps the décor consistent.' },
   { q: 'Can shops and decorators resell Toyon foil balloons?', a: 'Yes. Toyon supplies wholesalers, party and gift shops, decorators and event planners. Just mention in your enquiry that you are buying for resale or events, and the team can help with designs and quantities.' },
 ];
@@ -53,6 +56,6 @@ export const balloonFaq = [
 // How ordering works (uses page).
 export const orderSteps = [
   { title: 'Choose your designs', text: 'Look through the collections and pick the shapes that suit your customers or your event.' },
-  { title: 'Tell us the quantities', text: 'Use the enquiry form to choose designs, add rough quantities and your timeline, and tell us how to reach you.' },
+  { title: 'Tell us the quantities', text: 'The minimum order is 500 pieces. Use the enquiry form to choose designs, add rough quantities and your timeline, and tell us how to reach you.' },
   { title: 'We call or message you', text: 'Our team talks to you directly by phone, WhatsApp or email to confirm the details, packaging and pricing.' },
 ];

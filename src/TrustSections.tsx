@@ -4,6 +4,8 @@ import { balloonFaq, orderSteps, productFaq, qualityPoints, useCases, usesPath }
 import { guidesPath } from './guides-content';
 import './trust.css';
 import Foil from './FoilText';
+import { company } from './site-content';
+import type { ReactNode } from 'react';
 
 const fill = (text: string) => text.replace('{designs}', String(products.length)).replace('{collections}', String(categories.length));
 
@@ -12,6 +14,35 @@ export function QualityPoints({ heading = 'Why buyers choose Toyon' }: { heading
   return <section className="trust-points" aria-labelledby="trust-points-title">
     <h2 id="trust-points-title">{heading}</h2>
     <ul>{qualityPoints.map(point => <li key={point.title}><h3>{point.title}</h3><p><Foil>{fill(point.text)}</Foil></p></li>)}</ul>
+  </section>;
+}
+
+// "Toyon at a glance": only facts the company has confirmed (see seo-copy.ts), plus public listings a buyer can open
+// to check the business for themselves. Do not add sizes, prices, delivery times, capacity or certifications here
+// until the company confirms them. `balloons={false}` drops the foil balloon lines (minimum order, range, checks),
+// which have not been confirmed for promotional toys.
+export function ToyonFacts({ heading = 'Toyon at a glance', balloons = true }: { heading?: string; balloons?: boolean }) {
+  const rows: [string, ReactNode][] = [
+    ['Company', `${company.name}, founded by ${company.founder}`],
+    ['Factory', <>Our own unit in Odhav, Ahmedabad, Gujarat. <address>{company.address}</address></>],
+    ['We make', balloons ? fill('Foil balloons: {designs}+ designs in {collections} themed collections. We also make promotional toys to order for brands.') : 'Foil balloons, and promotional toys made to order in bulk for brands.'],
+    ...(balloons ? [
+      ['Minimum order', '500 pieces'] as [string, ReactNode],
+      ['Quality checks', 'Film, print and seals checked on every order. Sample balloons from each batch are blown up and tested before packing.'] as [string, ReactNode],
+    ] : []),
+    ['Delivery', 'Across India'],
+    ['Price', 'Quoted on call or WhatsApp once you share your designs and quantities. We do not publish a price list.'],
+    ['How to order', 'Send an enquiry on this website or message us on WhatsApp. There is no online checkout.'],
+  ];
+  return <section className="toyon-facts" aria-labelledby="toyon-facts-title">
+    <h2 id="toyon-facts-title">{heading}</h2>
+    <dl>{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    <div className="toyon-proof"><h3>Check us yourself</h3><ul>
+      <li><a href={company.googleMaps} target="_blank" rel="noopener noreferrer">Factory on Google Maps ↗</a></li>
+      <li><a href={company.googleProfile} target="_blank" rel="noopener noreferrer">Google Business Profile ↗</a></li>
+      <li><a href={company.instagram} target="_blank" rel="noopener noreferrer me">Instagram ↗</a></li>
+      <li><a href={`tel:${company.phone}`}>Call {company.phoneDisplay}</a></li>
+    </ul></div>
   </section>;
 }
 
@@ -59,6 +90,7 @@ export function UsesPage() {
       <p className="use-case-collections">{use.collections.filter(id => categoryById[id]).map(id => <MotionLink key={id} href={`/categories/${id}`}>{categoryById[id].title}</MotionLink>)}</p>
     </article>)}</div>
     <QualityPoints heading="Why wholesalers and shops trust Toyon" />
+    <ToyonFacts />
     <BalloonFaq />
     <OrderSteps />
   </main>;

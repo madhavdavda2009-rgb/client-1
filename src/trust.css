@@ -43,3 +43,18 @@
 .not-found-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
 .not-found-page .collection-links{margin-bottom:56px}
 @media(max-width:600px){#root .journey-ending{padding-bottom:210px}#root .journey-ending .ending-products{height:170px;bottom:24px}#root .journey-ending .collection-links{margin-top:32px}#root .journey-ending .collection-links ul{gap:6px}#root .journey-ending .collection-links a{min-height:34px;padding:5px 10px;font-size:12px}}
+/* "Toyon at a glance": confirmed facts as a label/value list, then public listings buyers can open to check us. */
+.toyon-facts{margin:56px 0 0;padding:24px;border:1px solid #c9940e66;border-top:4px solid var(--toyon-yellow,#f5bc19);border-radius:2px;background:var(--toyon-paper,#f6f9f7)}
+.toyon-facts h2{margin:0 0 18px;font-family:var(--font-display);font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.toyon-facts dl{display:grid;gap:12px;margin:0}
+.toyon-facts dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid #183e441f}
+.toyon-facts dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.toyon-facts dd{margin:0;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.toyon-facts address{font-style:normal;opacity:.8}
+.toyon-proof{margin-top:18px}
+.toyon-proof h3{margin:0 0 10px;font-size:15px;font-weight:700}
+.toyon-proof ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+#root .toyon-proof a{display:inline-flex;align-items:center;min-height:42px;padding:9px 16px;border:1px solid #c9940e;border-radius:2px;background:#fff;color:#000;font-size:14px;font-weight:650;text-decoration:none}
+#root .toyon-proof a:hover{background:#fff0bb}
+#root .enquiry-moq{margin:14px 0 0;font-size:15px;font-weight:650}
+@media(max-width:600px){.toyon-facts{margin-top:40px;padding:18px}.toyon-facts dl>div{grid-template-columns:1fr;gap:4px}}

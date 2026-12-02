@@ -19,6 +19,9 @@ const STEPS = ['products', 'quantity', 'business', 'timeline', 'contact', 'detai
 type Step = 'verify' | typeof STEPS[number] | 'done';
 // A security token is single-use and valid for 5 minutes; ask again a little before that.
 const TOKEN_LIFETIME = 270_000;
+// After a real enquiry is saved, the visitor is sent to WhatsApp with the enquiry pre-filled, so it also reaches
+// Toyon's phone straight away. Seconds to wait first, so the visitor can read the thank-you and cancel.
+const WHATSAPP_REDIRECT_SECONDS = 3;
 
 function Choices({ options, value, onPick, label }: { options: string[]; value?: string; onPick: (value: string) => void; label: string }) {
   return <div className="wizard-choices" role="radiogroup" aria-label={label}>
@@ -41,6 +44,8 @@ export default function EnquiryWizard({ searchProduct }: { searchProduct?: strin
   const [filter, setFilter] = useState(() => productById[searchProduct || '']?.category ?? 'all');
   const [status, setStatus] = useState<{ kind: 'idle' | 'sending' | 'error'; text: string }>({ kind: 'idle', text: '' });
   const [openedAt] = useState(() => Date.now());
+  // Seconds left before the WhatsApp redirect; null when no redirect is pending.
+  const [redirectIn, setRedirectIn] = useState<number | null>(null);
   const heading = useRef<HTMLHeadingElement>(null); const root = useRef<HTMLDivElement>(null); const first = useRef(true);
 
   const help = selected.length === 0 && quantity[HELP] !== undefined;
@@ -91,17 +96,26 @@ export default function EnquiryWizard({ searchProduct }: { searchProduct?: strin
         body: JSON.stringify({ token: captcha, name: name.trim(), company: business, email: email.trim(), phone: normalizePhone(phone) ?? phone.trim(), message, product_id: firstProduct?.id ?? null, product_title: firstProduct ? (selected.length > 1 ? `${firstProduct.title} +${selected.length - 1} more` : firstProduct.title).slice(0, 120) : null }),
       });
       if (!response.ok) { const detail = await response.json().catch(() => null) as { error?: string } | null; throw new Error(detail?.error === 'phone' ? phoneError : detail?.error === 'captcha' ? 'Please tick the “I’m human” check again, then send.' : detail?.error && detail.error !== 'send-failed' && detail.error !== 'invalid' ? detail.error : 'send-failed'); }
+      setRedirectIn(WHATSAPP_REDIRECT_SECONDS);
       go('done');
     } catch (error) {
       setStatus({ kind: 'error', text: error instanceof Error && error.message !== 'send-failed' && error.message !== 'Failed to fetch' ? error.message : `We couldn’t send your enquiry. Please try again, or message us on WhatsApp.` });
     }
   }
   function restart() {
-    setSelected([]); setQuantity({}); setBusiness(''); setTimeline(''); setContactVia(''); setName(''); setEmail(''); setPhone(''); setConsent(false); setFilter('all'); go('products');
+    setRedirectIn(null); setSelected([]); setQuantity({}); setBusiness(''); setTimeline(''); setContactVia(''); setName(''); setEmail(''); setPhone(''); setConsent(false); setFilter('all'); go('products');
   }
 
   const firstName = name.trim().split(/\s+/)[0];
-  const whatsappText = [`Hi Toyon, I just sent an enquiry on your website.`, `Name: ${name.trim()}`, ...summary].join('\n');
+  const whatsappText = [`Hi Toyon, I just sent an enquiry on your website.`, `Name: ${name.trim()}`, `Phone: ${normalizePhone(phone) ?? phone.trim()}`, `Email: ${email.trim()}`, ...summary].join('\n');
+  const whatsappHref = whatsappLink(whatsappText);
+  // Count down, then open WhatsApp in this tab (a new tab opened after the send would be blocked as a pop-up).
+  useEffect(() => {
+    if (redirectIn === null || step !== 'done') return;
+    if (redirectIn <= 0) { setRedirectIn(null); window.location.href = whatsappHref; return; }
+    const timer = window.setTimeout(() => setRedirectIn(n => n === null ? null : n - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [redirectIn, step, whatsappHref]);
   const canNext = step === 'products' ? selected.length > 0 : step === 'quantity' ? quantityKeys.every(key => quantity[key]) : true;
 
   const needsCheck = !!turnstileSiteKey && (!token || Date.now() - token.at > TOKEN_LIFETIME);
@@ -145,6 +159,7 @@ export default function EnquiryWizard({ searchProduct }: { searchProduct?: strin
     <details className="wizard-review"><summary>Review your enquiry</summary><pre>{summary.join('\n')}</pre></details>
     {needsCheck && <div className="wizard-verify-again"><span>Please confirm you are human</span><Turnstile onToken={onToken} /></div>}
     <label className="wizard-consent"><input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} /><span>I have read the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a> and agree that {company.name} may store these details to respond to my enquiry.</span></label>
+    <p className="wizard-field-hint wizard-next-note">After you send, WhatsApp opens with your enquiry typed in. Just tap Send there.</p>
     <button type="submit" className="wizard-primary" disabled={status.kind === 'sending' || needsCheck}>{status.kind === 'sending' ? 'Sending…' : 'Send enquiry ↗'}</button>
     <p role="status" className={status.kind === 'error' ? 'form-error' : 'wizard-status'}>{status.text}</p>
   </form>;
@@ -152,9 +167,19 @@ export default function EnquiryWizard({ searchProduct }: { searchProduct?: strin
     <span className="wizard-done-mark" aria-hidden="true">✓</span>
     <h2 ref={heading} tabIndex={-1}>Thank you{firstName ? `, ${firstName}` : ''}!</h2>
     <p>We have received your enquiry. Our team will call you or message you shortly.</p>
+    <div className="wizard-redirect">
+      <strong>{redirectIn !== null ? `Opening WhatsApp in ${redirectIn}…` : 'Get a faster reply on WhatsApp'}</strong>
+      <ol>
+        <li>WhatsApp opens with your enquiry already typed in.</li>
+        <li>Check the message, then tap <strong>Send</strong>. You don’t need to type anything.</li>
+        <li>Our team replies to you on WhatsApp with prices and details.</li>
+      </ol>
+    </div>
     <div className="wizard-done-actions">
-      <a className="wizard-whatsapp" href={whatsappLink(whatsappText)} target="_blank" rel="noopener noreferrer">Want a faster reply? Send it on WhatsApp</a>
-      <button type="button" className="wizard-link" onClick={restart}>Send another enquiry</button>
+      <a className="wizard-whatsapp" href={whatsappHref} onClick={() => setRedirectIn(null)}>{redirectIn !== null ? 'Open WhatsApp now' : 'Send it on WhatsApp for a faster reply'}</a>
+      {redirectIn !== null
+        ? <button type="button" className="wizard-link" onClick={() => setRedirectIn(null)}>Stay on this page</button>
+        : <button type="button" className="wizard-link" onClick={restart}>Send another enquiry</button>}
     </div>
   </div>;
 

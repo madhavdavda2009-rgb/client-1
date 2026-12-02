@@ -50,6 +50,8 @@
 .wizard-done{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:8px 0}
 .wizard-done-mark{display:grid;place-items:center;width:64px;height:64px;border:1px solid var(--wz-gold);border-radius:2px;background:var(--wz-yellow);box-shadow:0 3px 0 var(--wz-shadow);color:#000;font-size:32px;font-weight:800}
 .wizard-done p{margin:0;font-size:18px;line-height:1.55;max-width:34ch}
+.wizard-redirect{max-width:46ch;padding:14px 18px;border-left:3px solid var(--wz-gold);background:var(--wz-paper);font-size:15px;line-height:1.55}
+.wizard-redirect ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 .wizard-done-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:6px}
 @media(max-width:600px){.wizard-products{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));max-height:52vh}.wizard-choices button{flex:1 1 calc(50% - 10px);padding:12px 10px}.wizard-primary{flex:1}.wizard-nav{position:sticky;bottom:0;padding:12px 0;background:linear-gradient(#f7f5ee00,#f7f5ee 30%)}}
 @media(prefers-reduced-motion:reduce){.wizard-choices button,.wizard-filter button,.wizard-product,.wizard-primary,.wizard-whatsapp{transition:none;transform:none!important}}
@@ -59,5 +61,6 @@
 .wizard-verify-again>span{font-size:13px;font-weight:700}
 .wizard-details small{font-size:12px;font-weight:500;line-height:1.5}
 .wizard-field-hint{opacity:.65}
+.wizard-next-note{margin:0;font-size:14px;line-height:1.5}
 .wizard-details small.form-error{color:#a12a1f;font-weight:600}
 .wizard-details input[aria-invalid=true]{border-color:#a12a1f}

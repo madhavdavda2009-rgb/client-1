@@ -1,4 +1,5 @@
 import type { RoadTheme } from './catalog';
+import { isNewYear } from './season';
 
 // Light theme particles drawn over the road on a 2D canvas: snow and twinkling stars (Christmas), falling leaves,
 // fireflies and the odd pterodactyl (dinosaurs), bats and embers (Halloween), plus a confetti burst on arriving at
@@ -10,9 +11,11 @@ type Particle = { kind: Kind; x: number; y: number; vx: number; vy: number; size
 const leafColors = ['#4f9a3c', '#7bbf4a', '#a7d36b', '#3f7d33'];
 const emberColors = ['#ff9a3c', '#ffb347', '#ff7a1a'];
 const confettiColors = ['#f5bc19', '#e7473c', '#00a6ce', '#019e42', '#ffffff'];
-// Share of each kind per theme.
-// One kind per theme: snow (Christmas), leaves (dinosaurs), bats (Halloween).
-const mixFor = (theme: RoadTheme): [Kind, number][] => theme === 'christmas' ? [['snow', 1]] : theme === 'dinosaurs' ? [['leaf', 1]] : [['bat', 1]];
+// Share of each kind per theme. New Year adds a light sprinkle of gold twinkle stars without replacing the theme.
+const mixFor = (theme: RoadTheme): [Kind, number][] => {
+  if (isNewYear) return theme === 'christmas' ? [['snow', .82], ['twinkle', .18]] : theme === 'dinosaurs' ? [['leaf', .82], ['twinkle', .18]] : [['bat', .72], ['twinkle', .28]];
+  return theme === 'christmas' ? [['snow', 1]] : theme === 'dinosaurs' ? [['leaf', 1]] : [['bat', 1]];
+};
 const kindsFor = (theme: RoadTheme): Kind[] => mixFor(theme).map(([kind]) => kind);
 
 export function startRoadParticles(canvas: HTMLCanvasElement, options: { theme: () => RoadTheme | undefined; station: () => number; running: () => boolean; busy?: () => boolean }) {
@@ -88,9 +91,12 @@ export function startRoadParticles(canvas: HTMLCanvasElement, options: { theme: 
     fade += ((on ? 1 : 0) - fade) * Math.min(1, dt * 4);
     if (fade < .01 && !on) { particles.length = 0; ctx.clearRect(0, 0, canvas.width, canvas.height); return; } // sleep until woken
     const kinds = theme ? kindsFor(theme) : [];
-    // Arriving at a new station: a short confetti burst from around the O.
+    // Arriving at a new station: a short confetti burst from around the O during the New Year theme.
     const station = options.station();
-    
+    if (isNewYear && on && lastStation !== -1 && station !== lastStation) {
+      const burst = width < 620 ? 12 : 18;
+      for (let i = 0; i < burst; i++) particles.push(spawn('confetti', false));
+    }
     if (on) lastStation = station;
     if (on) {
       // Count only particles of the current theme, so the next theme fills in while the old one fades away.

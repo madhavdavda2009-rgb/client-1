@@ -6,6 +6,8 @@ import { usesPath } from './trust-content';
 import { guidesPath } from './guides-content';
 import { company } from './site-content';
 import { whatsappLink } from './whatsapp';
+import MenuToran from './MenuToran';
+import { isNewYear } from './season';
 import './menu-drawer.css';
 
 const links: [string, string][] = [['/', 'Home'], ['/products', 'Products'], ['/categories', 'Collections'], [usesPath, 'Balloon uses'], [guidesPath, 'Guides'], ['/about', 'About us'], ['/contact', 'Contact']];
@@ -45,6 +47,7 @@ export default function SiteHeader({ path }: { path: string }) {
     <m.nav key="drawer" id="site-menu" className="menu-drawer" aria-label="Main navigation"
       initial={reduced ? { opacity: 0 } : { x: '100%' }} animate={reduced ? { opacity: 1 } : { x: 0 }} exit={reduced ? { opacity: 0 } : { x: '100%' }}
       transition={reduced ? { duration: .2 } : drawerSpring}>
+      {isNewYear && <MenuToran />}
       <m.ol onPointerLeave={() => setHovered(null)} initial="hidden" animate="visible" exit="hidden" variants={{ visible: { transition: { staggerChildren: .06, delayChildren: .12 } }, hidden: { transition: { staggerChildren: .03, staggerDirection: -1 } } }}>
         {links.map(([href, label], index) => <m.li key={href} variants={reduced ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : { hidden: { opacity: 0, x: 60 }, visible: { opacity: 1, x: 0, transition: softSpring } }}>
           <MotionNextLink ref={index === 0 ? firstLink : undefined} href={href} className="menu-drawer-link" aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)} onPointerEnter={() => setHovered(href)} onFocus={() => setHovered(href)} onBlur={() => setHovered(null)} whileHover={reduced ? undefined : { x: -8 }} transition={uiSpring}>

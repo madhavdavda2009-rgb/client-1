@@ -1,0 +1,534 @@
+/* New Year 2027 Theme — scoped under html[data-season="new-year-2027"].
+   Strictly follows Toyon's design system:
+   - Original coral-red (#e7473c) Menu button & sliding sidebar preserved + decorated with a doorway toran
+   - Crisp 2px border-radius, 1px borders, solid bottom press-shadows
+   - Space Grotesk / Manrope typography + flat horizontal foil marker highlight (.foil-mark)
+   - Celebration Gold (#f2b705) + Champagne Ivory (#fbf7ed) + Midnight Navy Footer (#13263a) */
+
+html[data-season="new-year-2027"] {
+  --toyon-yellow: #f2b705;
+  --toyon-paper: #fbf7ed;
+  --ny-navy: #13263a;
+  --ny-ivory: #fbf7ed;
+  --ny-cream: #fffdf8;
+  --ny-brass: #b8860b;
+  --ny-brass-press: #8c6406;
+  --ny-gold-wash: #fff2c2;
+  background: var(--ny-ivory);
+  color: #000;
+}
+
+html[data-season="new-year-2027"] body {
+  background: var(--ny-ivory);
+  color: #000;
+}
+
+html[data-season="new-year-2027"] ::selection {
+  background: #f2b70566;
+  color: var(--ny-navy);
+}
+
+/* ── Simple, sleek loader: logo + Happy New Year 2027 + prismatic line ─ */
+html[data-season="new-year-2027"] .brand-preloader {
+  background: var(--ny-ivory);
+  gap: 14px;
+  padding: 24px;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+
+html[data-season="new-year-2027"] .brand-preloader img {
+  width: min(56vw, 320px);
+  mix-blend-mode: multiply;
+}
+
+html[data-season="new-year-2027"] .brand-preloader .preloader-title {
+  margin: -4px 0 2px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  color: var(--ny-navy);
+  text-align: center;
+}
+
+html[data-season="new-year-2027"] .brand-preloader .preloader-title span {
+  background: linear-gradient(90deg, #d98200 0%, #f2b705 32%, #00a6ce 66%, #e7473c 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ny-iridescent 2.4s linear infinite;
+}
+
+html[data-season="new-year-2027"] .brand-preloader .loading-line {
+  position: relative;
+  width: min(220px, 58vw);
+  height: 3px;
+  border-radius: 99px;
+  background: #13263a14;
+  overflow: visible;
+}
+
+html[data-season="new-year-2027"] .brand-preloader .loading-line span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f2b705 0%, #00a6ce 36%, #019e42 66%, #e7473c 100%);
+  background-size: 240% 100%;
+  box-shadow: 0 0 12px #f2b70555, 0 0 6px #00a6ce33;
+  transform-origin: left;
+  transition: transform .16s ease-out;
+  animation: ny-iridescent 2s linear infinite;
+}
+
+html[data-season="new-year-2027"] .brand-preloader .preloader-sub {
+  margin: -2px 0 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: .01em;
+  color: #13263a8c;
+  text-align: center;
+}
+
+/* ── Site-wide golden sparklers (fixed overlay, non-blocking) ───────── */
+html[data-season="new-year-2027"] .hero-sparklers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+  pointer-events: none;
+}
+
+html[data-season="new-year-2027"] .opening-products {
+  background: var(--ny-ivory);
+}
+
+html[data-season="new-year-2027"] .opening-guide .opening-season-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.2vw, 15px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  color: var(--ny-navy);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  html[data-season="new-year-2027"] .opening-guide {
+    gap: 8px;
+  }
+  html[data-season="new-year-2027"] .opening-guide .opening-season-line {
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 600px) {
+  html[data-season="new-year-2027"] .opening-guide {
+    top: 51%;
+    gap: 5px;
+  }
+  html[data-season="new-year-2027"] .opening-guide .opening-season-line {
+    font-size: 11px;
+  }
+}
+
+/* ── Hero warm champagne atmosphere (desktop + mobile) ──────────────── */
+html[data-season="new-year-2027"] .home-mesh {
+  background: var(--ny-ivory);
+}
+
+html[data-season="new-year-2027"] .home-light-blue {
+  background: radial-gradient(ellipse 58% 52% at 16% 20%, #13263a28 0%, #13263a10 42%, transparent 78%);
+}
+
+html[data-season="new-year-2027"] .home-light-green {
+  background: radial-gradient(ellipse 61% 60% at 22% 58%, #f2b7054d 0%, #f7d97233 38%, transparent 78%);
+}
+
+html[data-season="new-year-2027"] .home-light-warm {
+  background: radial-gradient(ellipse 62% 56% at 52% 66%, #f2b70562 0%, #fff2c28a 42%, transparent 82%);
+}
+
+html[data-season="new-year-2027"] .home-light-pink {
+  background: radial-gradient(ellipse 59% 55% at 86% 82%, #f2d57c70 0%, #13263a1a 44%, transparent 82%);
+}
+
+html[data-season="new-year-2027"] .home-light-lavender {
+  background: radial-gradient(ellipse 54% 50% at 86% 18%, #f5d06155 0%, #13263a14 42%, transparent 82%);
+}
+
+html[data-season="new-year-2027"] .home-mesh-calm {
+  background: radial-gradient(ellipse 46% 36% at 50% 48%, #fffdf8ea 0%, #fbf7ed88 48%, transparent 100%);
+}
+
+@media (hover: none), (pointer: coarse) {
+  html[data-season="new-year-2027"] .journey .home-light-blue {
+    background:
+      radial-gradient(ellipse 60% 56% at 50% 68%, #f2b70558 0%, #fff2c278 44%, transparent 80%),
+      radial-gradient(ellipse 58% 52% at 16% 20%, #13263a20 0%, transparent 75%),
+      radial-gradient(ellipse 58% 52% at 86% 20%, #f5d06148 0%, transparent 75%);
+  }
+}
+
+/* ── Global page surfaces shifted to Champagne Ivory ────────────────── */
+html[data-season="new-year-2027"] .stage,
+html[data-season="new-year-2027"] .content-page,
+html[data-season="new-year-2027"] .product-page,
+html[data-season="new-year-2027"] .home-business,
+html[data-season="new-year-2027"] .manufacturing-section {
+  background: var(--ny-ivory);
+}
+
+html[data-season="new-year-2027"] .manufacturing-section .process-number {
+  background: var(--toyon-yellow);
+  border: 1px solid var(--ny-brass);
+  border-radius: 2px;
+  color: #000;
+}
+
+html[data-season="new-year-2027"] .best-sellers .manufacturing-designs a,
+html[data-season="new-year-2027"] .trust-points li,
+html[data-season="new-year-2027"] .toyon-facts,
+html[data-season="new-year-2027"] .order-steps li,
+html[data-season="new-year-2027"] .use-case,
+html[data-season="new-year-2027"] .contact-details {
+  background: var(--ny-cream);
+  border-color: #13263a26;
+}
+
+html[data-season="new-year-2027"] .trust-points li,
+html[data-season="new-year-2027"] .toyon-facts {
+  border-color: #b8860b66;
+  border-top: 4px solid var(--toyon-yellow);
+}
+
+/* ── Toyon Foil Balloon Toran inside the ORIGINAL coral-red sidebar ── */
+/* Sidebar & menu button keep Toyon's original #e7473c red. */
+html[data-season="new-year-2027"] #root .menu-drawer {
+  padding-top: 152px;
+}
+
+html[data-season="new-year-2027"] #root .menu-drawer .menu-toran {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+  line-height: 0;
+}
+
+html[data-season="new-year-2027"] #root .menu-drawer .menu-toran-cord {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+html[data-season="new-year-2027"] #root .menu-drawer .menu-toran-balloons {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  height: 112px;
+  pointer-events: none;
+}
+
+html[data-season="new-year-2027"] #root .menu-drawer .toran-balloon {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  transform-origin: 50% 0%;
+  animation: ny-balloon-sway 4s ease-in-out infinite alternate;
+}
+
+html[data-season="new-year-2027"] #root .menu-drawer .toran-ribbon {
+  display: block;
+  width: 12px;
+  flex: none;
+}
+
+html[data-season="new-year-2027"] #root .menu-drawer .toran-balloon img {
+  display: block;
+  width: clamp(46px, 11vw, 54px);
+  height: clamp(46px, 11vw, 54px);
+  margin-top: -3px;
+  object-fit: contain;
+  transform: rotate(var(--toran-tilt, 0deg));
+  filter: drop-shadow(0 5px 5px #5c151155);
+}
+
+html[data-season="new-year-2027"] #root .menu-drawer .toran-arch {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: ny-toran-sway 4.4s ease-in-out infinite alternate;
+}
+
+html[data-season="new-year-2027"] #root .menu-drawer ol,
+html[data-season="new-year-2027"] #root .menu-drawer .menu-drawer-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  html[data-season="new-year-2027"] #root .menu-drawer {
+    padding-top: 138px;
+  }
+  html[data-season="new-year-2027"] #root .menu-drawer .toran-balloon img {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ── Primary Foil-Gold Buttons & Controls (exact Toyon stamped style) ── */
+html[data-season="new-year-2027"] #root :is(.text-link, .three-world-cta, .business-cta, .contact-form button[type=submit], .enquiry-form button[type=submit]) {
+  --text-color: #000;
+  color: #000;
+  background: var(--toyon-yellow);
+  border-color: var(--ny-brass);
+  box-shadow: 0 3px 0 var(--ny-brass-press);
+}
+
+html[data-season="new-year-2027"] #root :is(.text-link, .three-world-cta, .business-cta, .contact-form button[type=submit], .enquiry-form button[type=submit]):hover {
+  background: #ffca28;
+  box-shadow: 0 4px 0 var(--ny-brass-press);
+}
+
+html[data-season="new-year-2027"] #root :is(.three-world-browse, .empty-results button, .journey-category-nav button) {
+  background: var(--ny-cream);
+  border-color: var(--ny-brass);
+  color: #000;
+}
+
+html[data-season="new-year-2027"] #root .journey-category-nav {
+  background: var(--ny-cream);
+  border-color: #b8860b66;
+}
+
+html[data-season="new-year-2027"] #root .journey-category-nav button[aria-pressed=true],
+html[data-season="new-year-2027"] #root .collection-chips button.is-picked {
+  background: var(--toyon-yellow);
+  border-color: var(--ny-brass);
+  box-shadow: 0 3px 0 var(--ny-brass-press);
+  color: #000;
+}
+
+html[data-season="new-year-2027"] #root .collection-chips button:hover:not(.is-picked),
+html[data-season="new-year-2027"] #root .journey-category-nav button:hover:not([aria-pressed=true]),
+html[data-season="new-year-2027"] #root .use-case-links a:hover,
+html[data-season="new-year-2027"] #root .toyon-proof a:hover {
+  background: var(--ny-gold-wash);
+}
+
+html[data-season="new-year-2027"] #root .whatsapp-float {
+  background: var(--toyon-yellow);
+  border-color: var(--ny-brass);
+  box-shadow: 0 3px 0 var(--ny-brass-press), 0 10px 22px #13263a24;
+  color: #000;
+}
+
+html[data-season="new-year-2027"] #root .whatsapp-float:hover,
+html[data-season="new-year-2027"] #root .whatsapp-float:focus-visible {
+  background: #ffca28;
+  box-shadow: 0 4px 0 var(--ny-brass-press), 0 14px 28px #13263a2e;
+}
+
+/* ── Foil highlight & portal sheen ──────────────────────────────────── */
+html[data-season="new-year-2027"] .portal-shine::before {
+  background: linear-gradient(100deg, transparent 0%, #fff2c200 20%, #fff4c8d9 50%, #fff2c200 80%, transparent 100%);
+}
+
+/* ── Ending & Midnight Navy Footer ──────────────────────────────────── */
+html[data-season="new-year-2027"] .journey-ending {
+  background: linear-gradient(165deg, #fff8e2 0%, #f7dc84 56%, #f0c954 100%);
+}
+
+html[data-season="new-year-2027"] #root .site-footer {
+  background: var(--ny-navy);
+  border-top: 3px solid var(--toyon-yellow);
+  color: #fff;
+}
+
+html[data-season="new-year-2027"] #root .site-footer a:focus-visible {
+  outline: 3px solid var(--toyon-yellow);
+  outline-offset: 4px;
+}
+
+@keyframes ny-toran-sway {
+  from { transform: rotate(-1.4deg); }
+  to { transform: rotate(1.4deg); }
+}
+
+@keyframes ny-balloon-sway {
+  from { transform: translateX(-50%) rotate(-3deg); }
+  to { transform: translateX(-50%) rotate(3deg); }
+}
+
+@keyframes ny-iridescent {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+@keyframes ny-wall-sway {
+  from { transform: rotate(calc(var(--wb-tilt, 0deg) - 2.5deg)); }
+  to { transform: rotate(calc(var(--wb-tilt, 0deg) + 2.5deg)); }
+}
+
+/* Keep header Toyon wordmark and Menu button cleanly below the top horizontal garland (never touching). */
+html[data-season="new-year-2027"] #root .site-header {
+  padding-top: max(36px, calc(env(safe-area-inset-top) + 32px));
+  height: auto;
+  min-height: 98px;
+}
+
+html[data-season="new-year-2027"] #root .site-header .brand-link {
+  position: relative;
+  z-index: 32;
+}
+
+html[data-season="new-year-2027"] .content-page,
+html[data-season="new-year-2027"] .product-page {
+  padding-top: 148px;
+}
+
+/* ── Option B: Full-width horizontal garland thread & Christmas margin balloons ── */
+html[data-season="new-year-2027"] .wall-corners {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 15;
+  pointer-events: none;
+  line-height: 0;
+  overflow: hidden;
+}
+
+html[data-season="new-year-2027"] .wall-top-garland {
+  display: block;
+  width: 100%;
+  height: 30px;
+  opacity: .96;
+}
+
+html[data-season="new-year-2027"] .wall-corners.is-subpage .wall-top-garland {
+  opacity: .92;
+}
+
+html[data-season="new-year-2027"] .wall-bunting {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0;
+  overflow: hidden;
+}
+
+html[data-season="new-year-2027"] .wall-bunting svg {
+  display: block;
+  width: 100%;
+  height: clamp(32px, 4vw, 54px);
+}
+
+html[data-season="new-year-2027"] .wall-bunting.is-compact svg {
+  height: clamp(26px, 3.2vw, 44px);
+}
+
+html[data-season="new-year-2027"] .manufacturing-section {
+  overflow-x: clip;
+}
+
+html[data-season="new-year-2027"] .wall-margin-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+html[data-season="new-year-2027"] .wall-subpage-margins {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+html[data-season="new-year-2027"] .wall-balloon {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+  animation: ny-wall-sway 4.6s ease-in-out infinite alternate;
+}
+
+html[data-season="new-year-2027"] .wall-balloon-left {
+  left: max(8px, 1.2vw);
+}
+
+html[data-season="new-year-2027"] .wall-balloon-right {
+  right: max(8px, 1.2vw);
+}
+
+html[data-season="new-year-2027"] .wall-ribbon-mount {
+  display: block;
+  width: 36px;
+  flex: none;
+}
+
+html[data-season="new-year-2027"] .wall-balloon img {
+  display: block;
+  width: var(--wb-size, 64px);
+  height: var(--wb-size, 64px);
+  margin-top: -5px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 8px #13263a26);
+}
+
+/* Hide side-margin balloons on narrower screens so content & products always have full room. */
+@media (max-width: 1240px) {
+  html[data-season="new-year-2027"] .wall-margin-decor {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-season="new-year-2027"] #root .site-header {
+    padding-top: max(28px, calc(env(safe-area-inset-top) + 24px));
+    min-height: 78px;
+  }
+  html[data-season="new-year-2027"] .content-page,
+  html[data-season="new-year-2027"] .product-page {
+    padding-top: 124px;
+  }
+  html[data-season="new-year-2027"] .wall-top-garland {
+    height: 24px;
+    opacity: .94;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-season="new-year-2027"] .hero-sparklers {
+    display: none;
+  }
+  html[data-season="new-year-2027"] #root .menu-drawer .toran-arch,
+  html[data-season="new-year-2027"] #root .menu-drawer .toran-balloon,
+  html[data-season="new-year-2027"] .wall-balloon,
+  html[data-season="new-year-2027"] .brand-preloader .preloader-title span,
+  html[data-season="new-year-2027"] .brand-preloader .loading-line span {
+    animation: none !important;
+  }
+  html[data-season="new-year-2027"] .brand-preloader,
+  html[data-season="new-year-2027"] .brand-preloader .loading-line span {
+    transition: none !important;
+  }
+}

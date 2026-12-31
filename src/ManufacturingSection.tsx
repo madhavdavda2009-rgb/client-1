@@ -4,6 +4,8 @@ import { company } from './site-content';
 import { MotionLink, Reveal } from './MotionUI';
 import { categories, categoryById, productById, productAlt, products } from './catalog';
 import { promotionalToysPath } from './seo-copy';
+import { WallMarginBalloons } from './WallDecor';
+import { isNewYear } from './season';
 import './manufacturing.css';
 // Home page trust section after the journey: what buyers get, the most popular designs, and the quality checks.
 // Favourites and quality checks live in manufacturing-content.json; confirm them with the company before changing.
@@ -12,6 +14,7 @@ export default function ManufacturingSection(){
  const favourites = content.favourites.map(id => productById[id]).filter(Boolean);
  const overviewLinks = ['christmas', 'halloween', 'dinosaurs', 'animal-faces'].map(id => categoryById[id]).filter(Boolean);
  return <section className="manufacturing-section" id="why-toyon" aria-labelledby="manufacturing-title">
+  {isNewYear && <WallMarginBalloons />}
   <div className="manufacturing-wrap">
    <Reveal className="manufacturing-intro"><span className="eyebrow">Toyon: Foil Balloon Manufacturer in Ahmedabad</span><h2 id="manufacturing-title">Made in Ahmedabad.<br/>Checked before it ships.</h2><p><Foil>{'Wholesalers, party shops and decorators buy straight from our factory. They come for the popular designs and steady quality, and a team that actually answers their questions.'}</Foil></p></Reveal>
    <section className="manufacturing-overview" aria-labelledby="manufacturing-overview-title">

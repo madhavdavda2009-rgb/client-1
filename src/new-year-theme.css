@@ -93,7 +93,16 @@ html[data-season="new-year-2027"] .brand-preloader .preloader-sub {
   text-align: center;
 }
 
-/* ── Site-wide golden sparklers (fixed overlay, non-blocking) ───────── */
+/* ── Site-wide snow rain & subtle golden sparklers (fixed, non-blocking) ─ */
+html[data-season="new-year-2027"] .snow-rain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 24;
+  pointer-events: none;
+}
+
 html[data-season="new-year-2027"] .hero-sparklers {
   position: fixed;
   inset: 0;
@@ -517,7 +526,8 @@ html[data-season="new-year-2027"] .wall-balloon img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-season="new-year-2027"] .hero-sparklers {
+  html[data-season="new-year-2027"] .hero-sparklers,
+  html[data-season="new-year-2027"] .snow-rain {
     display: none;
   }
   html[data-season="new-year-2027"] #root .menu-drawer .toran-arch,

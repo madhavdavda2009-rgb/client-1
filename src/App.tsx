@@ -28,6 +28,7 @@ import WhatsAppButton from './WhatsAppButton';
 import SiteHeader from './SiteHeader';
 import Foil from './FoilText';
 import HeroSparklers from './HeroSparklers';
+import SnowRain from './SnowRain';
 import { PageWallCorners, WallMarginBalloons } from './WallDecor';
 import EnquiryPrompt from './EnquiryPrompt';
 import { whatsappLink } from './whatsapp';
@@ -149,5 +150,5 @@ export default function App({path,searchProduct}:{path:string;searchProduct?:str
   else if (path === guidesPath) page = <GuidesIndex />;
   else if (path.startsWith(guidesPath + '/')) page = <GuidePage slug={path.slice(guidesPath.length + 1)} notFound={<NotFound />} />;
   else page = <NotFound />;
-  return <MotionConfig reducedMotion="user"><LazyMotion features={loadMotionFeatures}><MotionLink className="skip-link" href="/products">Skip to product catalogue</MotionLink><SiteHeader path={path} />{isNewYear && <PageWallCorners clearLeftLogo={path !== '/'} />}{isNewYear && path !== '/' && <div className="wall-subpage-margins" aria-hidden="true"><WallMarginBalloons subset="top" /></div>}{isNewYear && <HeroSparklers />}<PageTransition home={path==='/'}>{page}</PageTransition><Footer /><WhatsAppButton raised={path==='/'} /><EnquiryPrompt path={path} /></LazyMotion></MotionConfig>;
+  return <MotionConfig reducedMotion="user"><LazyMotion features={loadMotionFeatures}><MotionLink className="skip-link" href="/products">Skip to product catalogue</MotionLink><SiteHeader path={path} />{isNewYear && <PageWallCorners clearLeftLogo={path !== '/'} />}{isNewYear && path !== '/' && <div className="wall-subpage-margins" aria-hidden="true"><WallMarginBalloons subset="top" /></div>}{isNewYear && <SnowRain />}{isNewYear && <HeroSparklers />}<PageTransition home={path==='/'}>{page}</PageTransition><Footer /><WhatsAppButton raised={path==='/'} /><EnquiryPrompt path={path} /></LazyMotion></MotionConfig>;
 }
